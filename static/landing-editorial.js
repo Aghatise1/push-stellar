@@ -171,9 +171,9 @@
     hsClasp.style.opacity = claspOp.toFixed(3);
     hsClasp.style.transform = 'translate3d(-50%, calc(-50% + ' + shakeY.toFixed(1) + 'px), 0) scale(' + (0.98 + claspIn * 0.02).toFixed(3) + ')';
 
-    const capIn = smooth(clamp((ht - 0.10) / 0.16)) * (1 - claspOut);
+    const capIn = smooth(clamp(ht / 0.14)) * (1 - claspOut);
     trustCaption.style.opacity = capIn.toFixed(3);
-    trustCaption.style.transform = 'translateY(' + ((1 - capIn) * 18).toFixed(1) + 'px)';
+    trustCaption.style.transform = 'translateY(' + ((1 - capIn) * 14).toFixed(1) + 'px)';
 
     const protOp = windowBand(p, 0.49, 0.53, 0.62, 0.67);
     const protDir = p < 0.58 ? (1 - protOp) * 26 : -(1 - protOp) * 26;

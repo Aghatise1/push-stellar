@@ -30,10 +30,14 @@
   <title>{% block title %}Push{% endblock %}</title>
   <link rel="icon" href="{% static 'images/push-logo.png' %}" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="{% static 'images/push-logo.png' %}">
+  {% if user.is_authenticated %}
   <link rel="stylesheet" href="{% static 'workspace.css' %}?v=20260929-1">
-  {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'app.css' %}?v=20261005-1">{% else %}<link rel="stylesheet" href="{% static 'public-site.css' %}?v=20261202-2">{% endif %}
-{% if request.resolver_match.url_name == 'operations_analytics' %}<link rel="stylesheet" href="{% static 'operations.css' %}">{% endif %}
-<link rel="stylesheet" href="{% static 'responsive.css' %}?v=20261006-1">
+  <link rel="stylesheet" href="{% static 'app.css' %}?v=20261005-1">
+  {% if request.resolver_match.url_name == 'operations_analytics' %}<link rel="stylesheet" href="{% static 'operations.css' %}">{% endif %}
+  <link rel="stylesheet" href="{% static 'responsive.css' %}?v=20261006-1">
+  {% else %}
+  <link rel="stylesheet" href="{% static 'public-site.css' %}?v=20261202-3">
+  {% endif %}
   {% block extra_head %}{% endblock %}
   {% if user.is_authenticated and not staff_portal_active %}<link rel="stylesheet" href="{% static 'customer-app.css' %}?v=20261026-1">{% endif %}
 </head>
