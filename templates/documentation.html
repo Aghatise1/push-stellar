@@ -1,5 +1,107 @@
-{% extends 'base.html' %}{% load static %}{% block title %}Documentation{% endblock %}{% block meta_description %}Read current guidance for Push accounts, work records, support and Stellar testnet settlement.{% endblock %}{% block extra_head %}<link rel="stylesheet" href="{% static 'public-reading.css' %}?v=20261009-1">{% endblock %}{% block content %}<div class="push-reading">
-<div class="page-heading"><div><h1>Understand Push.</h1><p class="lead">Current guidance for accounts, work records, support and Stellar testnet settlement.</p></div></div>
-{% if staff_portal_active %}<section class="staff-guide"><h2>Operations guide</h2><p>Use the queue for your approved role. Record a reason before changing account access or resolving a case; keep member communications attached to tickets.</p><div class="actions"><a class="button secondary" href="{% url 'staff_dashboard' %}">Your dashboard</a>{% if staff_portal_role == 'trust_support' %}<a class="button secondary" href="{% url 'operations_tickets' %}">Support tickets</a><a class="button secondary" href="{% url 'moderation' %}">Review queue</a>{% else %}<a class="button secondary" href="{% url 'staff_team' %}">Team access</a>{% endif %}</div></section>{% endif %}
-<section aria-labelledby="escrow-guide"><h2 id="escrow-guide">The wallet and escrow system</h2><p>Push keeps agreements and delivery evidence in the workroom. Stellar testnet records contract deposits and settlement. Messages stay in the application; blockchain addresses and transactions are public.</p><div class="rule-grid"><article class="rule"><h3>Connection is a signing session</h3><p>Connect the wallet matching your agreement in Freighter on testnet. Disconnect ends the Push signing session. A saved address alone does not mean your wallet is connected.</p></article><article class="rule"><h3>Ownership is saved evidence</h3><p>Staff ownership verification records a signed proof. It can remain verified after disconnect. It does not grant contract authority.</p></article><article class="rule"><h3>Permission is separate</h3><p>Staff need an approved role and the required contract permission. The owner grants administrator authority; administrators can manage reviewers. App suspension and chain revocation are separate actions.</p></article><article class="rule"><h3>People approve transfers</h3><p>Agreement acceptance does not debit a wallet. The client signs funding and routine release. Staff only sign disputed settlements, restricted to the agreed participant wallets.</p></article></div></section><section><h2>From agreement to settlement</h2><ol><li>Agree the deliverables, asset, amount and deadlines with separate participant wallets.</li><li>The client approves the testnet deposit. Wait for confirmation before beginning work.</li><li>The worker submits delivery evidence. The client approves release or requests a permitted revision.</li><li>If disputed, authorised staff review the evidence and sign a release, refund or split. Expiry paths also require a signed transaction.</li></ol><p>Test XLM and test USDC have no monetary value. A pending request is not a confirmed payment. Push never asks for a recovery phrase or private key.</p></section><section><h2>Current limits and technical evidence</h2><p>The contract implementation has recorded testnet QA evidence. Complete Freighter acceptance and independent security review remain outstanding. Mainnet, bank payments, staff compensation and platform fees are not part of this release.</p><p><a href="https://github.com/Aghatise1/push-stellar/tree/main/docs">Read the architecture and evidence register</a> or <a href="{% url 'how_it_works' %}">read the workroom rules</a>.</p></section>
-<div class="docs-grid">{% for article in articles %}<a href="{% url 'documentation_article' article.slug %}"><span>{{ article.get_audience_display }}</span><h2>{{ article.title }}</h2><p>{{ article.summary }}</p><small>Updated {{ article.updated_at|date:'j M Y' }}</small></a>{% empty %}<p class="empty">Documentation is being prepared.</p>{% endfor %}</div></div>{% endblock %}
+{% extends 'base.html' %}{% load static %}
+{% block title %}Documentation{% endblock %}
+{% block meta_description %}Read current guidance for Push accounts, work records, support and Stellar testnet settlement.{% endblock %}
+{% block extra_head %}{% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'public-reading.css' %}?v=20261009-1">{% endif %}{% endblock %}
+{% block content %}
+<div class="page-shell push-reading">
+  <div class="page-head page-heading">
+    <div>
+      <h1>Understand Push.</h1>
+      <p class="lead">Current guidance for accounts, work records, support and Stellar testnet settlement.</p>
+    </div>
+  </div>
+
+  {% if staff_portal_active %}
+  <section class="staff-guide panel">
+    <h2>Operations guide</h2>
+    <p>Use the queue for your approved role. Record a reason before changing account access or resolving a case; keep member communications attached to tickets.</p>
+    <div class="btn-row actions">
+      <a class="button secondary" href="{% url 'staff_dashboard' %}">Your dashboard</a>
+      {% if staff_portal_role == 'trust_support' %}
+      <a class="button secondary" href="{% url 'operations_tickets' %}">Support tickets</a>
+      <a class="button secondary" href="{% url 'moderation' %}">Review queue</a>
+      {% else %}
+      <a class="button secondary" href="{% url 'staff_team' %}">Team access</a>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="docs-search-box" aria-label="Search across all Push pages">
+    <label for="docsSearch">Search all Push pages &amp; guides</label>
+    <input id="docsSearch" type="search" placeholder="Search Freighter, escrow, disputes, refunds, investors, privacy, cookies, sign in…" autocomplete="off">
+    <ul class="docs-search-results" id="docsSearchResults" aria-live="polite"></ul>
+  </section>
+
+  <section class="section-block" aria-labelledby="escrow-guide">
+    <h2 id="escrow-guide">The wallet and escrow system</h2>
+    <p>Push keeps agreements and delivery evidence in the workroom. Stellar testnet records contract deposits and settlement. Messages stay in the application; blockchain addresses and transactions are public.</p>
+    <div class="card-grid rule-grid">
+      <article class="panel rule"><span class="num">01</span><h3>Connection is a signing session</h3><p>Connect the wallet matching your agreement in Freighter on testnet. Disconnect ends the Push signing session. A saved address alone does not mean your wallet is connected.</p></article>
+      <article class="panel rule"><span class="num">02</span><h3>Ownership is saved evidence</h3><p>Staff ownership verification records a signed proof. It can remain verified after disconnect. It does not grant contract authority.</p></article>
+      <article class="panel rule"><span class="num">03</span><h3>Permission is separate</h3><p>Staff need an approved role and the required contract permission. The owner grants administrator authority; administrators can manage reviewers. App suspension and chain revocation are separate actions.</p></article>
+      <article class="panel rule"><span class="num">04</span><h3>People approve transfers</h3><p>Agreement acceptance does not debit a wallet. The client signs funding and routine release. Staff only sign disputed settlements, restricted to the agreed participant wallets.</p></article>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="settlement-flow">
+    <h2 id="settlement-flow">From agreement to settlement</h2>
+    <ol class="ordered-steps">
+      <li><span>01</span><div><strong>Agree the scope and wallets</strong><p>Agree the deliverables, asset, amount and deadlines with separate participant wallets.</p></div></li>
+      <li><span>02</span><div><strong>Fund the testnet escrow</strong><p>The client approves the testnet deposit. Wait for confirmation before beginning work.</p></div></li>
+      <li><span>03</span><div><strong>Submit and review delivery</strong><p>The worker submits delivery evidence. The client approves release or requests a permitted revision.</p></div></li>
+      <li><span>04</span><div><strong>Dispute or expiry resolution</strong><p>If disputed, authorised staff review the evidence and sign a release, refund or split. Expiry paths also require a signed transaction.</p></div></li>
+    </ol>
+    <div class="notice-box">
+      <strong>Testnet reminder</strong>
+      <p>Test XLM and test USDC have no monetary value. A pending request is not a confirmed payment. Push never asks for a recovery phrase or private key.</p>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="evidence-limits">
+    <h2 id="evidence-limits">Current limits and technical evidence</h2>
+    <p>The contract implementation has recorded testnet QA evidence. Complete Freighter acceptance and independent security review remain outstanding. Mainnet, bank payments, staff compensation and platform fees are not part of this release.</p>
+    <div class="btn-row">
+      <a class="btn-primary" href="https://github.com/Aghatise1/push-stellar/tree/main/docs" target="_blank" rel="noopener noreferrer">Architecture &amp; QA docs on GitHub ↗</a>
+      <a class="btn-secondary" href="{% url 'how_it_works' %}">Read the workroom rules</a>
+      <a class="btn-secondary" href="{% url 'help' %}">Open Help &amp; FAQ</a>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2>Published articles</h2>
+    <div class="docs-grid" id="publishedDocsGrid">
+      {% for article in articles %}
+      <a href="{% url 'documentation_article' article.slug %}" data-doc-article data-doc-title="{{ article.title }}" data-doc-summary="{{ article.summary }}" data-doc-badge="{{ article.get_audience_display }}">
+        <span>{{ article.get_audience_display }}</span>
+        <h2>{{ article.title }}</h2>
+        <p>{{ article.summary }}</p>
+        <small>Updated {{ article.updated_at|date:'j M Y' }}</small>
+      </a>
+      {% empty %}
+      <p class="empty">Documentation is being prepared.</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script type="application/json" id="docsSearchIndex">[
+  {"title":"Home — Push Freelance Escrow","summary":"Overview of agreed freelance briefs, Stellar testnet USDC escrow, handshake trust and direct payout.","href":"{% url 'home' %}","badge":"Home","keywords":"home landing coin escrow usdc stellar freelance agreement brief wallet"},
+  {"title":"About Push","summary":"Independent Stellar testnet MVP developed from Nigeria—what Push does, what it does not do, status and transparency.","href":"{% url 'about' %}","badge":"About","keywords":"about nigeria independent mvp founder aghatise transparency security contact no token"},
+  {"title":"Product overview","summary":"Problems solved, four-part solution ledger, Web3 roles, marketplace comparison table and straight answers.","href":"{% url 'product' %}","badge":"Product","keywords":"product marketplace web3 roles community growth design operations finance legal engineering comparison fees"},
+  {"title":"How it works — Operating rules","summary":"Six-stage assignment lifecycle, ten product rules, delivery review, dispute freeze and current boundaries.","href":"{% url 'how_it_works' %}","badge":"Rules","keywords":"how it works lifecycle rules brief open worker selected scope accepted escrow funded submitted approved settled revision dispute"},
+  {"title":"Wallet & escrow system","summary":"Freighter signing sessions, saved ownership evidence, staff permissions and explicit transfer approval.","href":"#escrow-guide","badge":"Docs","keywords":"freighter wallet signing session ownership permission non custodial private key recovery phrase soroban contract"},
+  {"title":"From agreement to settlement","summary":"Step-by-step settlement sequence on Stellar testnet with test XLM and test USDC.","href":"#settlement-flow","badge":"Docs","keywords":"agreement settlement deposit test xlm test usdc confirmation delivery evidence release split expiry"},
+  {"title":"Help & FAQ","summary":"Six-step plain-language guide to posting a job, selecting a worker, submitting delivery, revisions and disputes.","href":"{% url 'help' %}","badge":"FAQ","keywords":"help centre faq post job select worker submit delivery approve revise dispute trust support answers"},
+  {"title":"Investors & ecosystem partners","summary":"The infrastructure between a promise and payment—aligned incentives, market thesis, capital plan and founder contact.","href":"{% url 'investors' %}","badge":"Investors","keywords":"investors partners handshake thesis capital plan security settlement trust operations founder aghatise"},
+  {"title":"Sign in to Push","summary":"Approved account login with Google or email/password to continue briefs, applications and assignments.","href":"{% url 'login' %}","badge":"Account","keywords":"sign in login account google password approved tester access"},
+  {"title":"Use invitation code","summary":"Verify a one-time invitation code tied to an approved email address to create a tester account.","href":"{% url 'invite_redeem' %}","badge":"Account","keywords":"invite invitation code redeem create tester account approved email"},
+  {"title":"Join as a Push tester (Waitlist)","summary":"Apply for the invite-only Stellar testnet pilot, including the voluntary unpaid testing notice.","href":"{% url 'waitlist' %}","badge":"Waitlist","keywords":"waitlist join tester apply pilot invite voluntary unpaid testing form"},
+  {"title":"Terms of Use","summary":"Ten sections governing the Push invite-only Stellar testnet preview, jobs, payments and disputes.","href":"{% url 'terms' %}","badge":"Legal","keywords":"terms of use legal agreement user responsibility prohibited conduct limitation version"},
+  {"title":"Privacy Notice","summary":"Information collected, Google sign-in, public Stellar records, Render/Supabase/Brevo providers and choices.","href":"{% url 'privacy' %}","badge":"Legal","keywords":"privacy notice data google sign in render supabase brevo retention deletion children"},
+  {"title":"Cookie Policy","summary":"Necessary session and CSRF cookies, optional-cookie consent preference and browser controls.","href":"{% url 'cookies' %}","badge":"Legal","keywords":"cookies csrf session consent optional tracking local storage"},
+  {"title":"Refund Policy","summary":"Zero platform fees in pilot, historical simulations, Stellar testnet escrow refunds and dispute settlements.","href":"{% url 'refunds' %}","badge":"Legal","keywords":"refund policy disputes overdue delivery split escrow testnet fees"}
+]</script>
+<script src="{% static 'public-interactive.js' %}?v=20261202-1" defer></script>
+{% endblock %}

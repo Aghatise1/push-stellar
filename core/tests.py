@@ -423,6 +423,24 @@ class WorkspaceTests(TestCase):
         self.assertRedirects(entry,reverse('staff_dashboard'),fetch_redirect_response=False)
         self.assertContains(self.client.get(reverse('staff_team')),'Operations team')
 
+    def test_verified_google_callback_links_existing_passwordless_member(self):
+        from urllib.parse import parse_qs, urlsplit
+        from allauth.socialaccount.models import SocialAccount
+        from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
+
+        if not settings.GOOGLE_AUTH_ENABLED:
+            self.skipTest('Google authentication is not configured.')
+        self.owner.set_unusable_password()
+        self.owner.save(update_fields=['password'])
+        start = self.client.get(reverse('google_login'), {'next': reverse('workspace')})
+        state = parse_qs(urlsplit(start.url).query)['state'][0]
+        identity = {'sub': 'google-test-member', 'email': self.owner.email, 'email_verified': True}
+        with patch.object(GoogleOAuth2Adapter, 'get_access_token_data', return_value={'access_token': 'test-token'}), patch.object(GoogleOAuth2Adapter, '_fetch_user_info', return_value=identity):
+            response = self.client.get(reverse('google_callback'), {'code': 'test-code', 'state': state})
+        self.assertRedirects(response, reverse('workspace'), fetch_redirect_response=False)
+        self.assertEqual(self.client.session['_auth_user_id'], str(self.owner.pk))
+        self.assertTrue(SocialAccount.objects.filter(user=self.owner, provider='google', uid=identity['sub']).exists())
+
     def test_google_staff_login_points_to_staff_entry(self):
         if not settings.GOOGLE_AUTH_ENABLED:
             self.skipTest('Google authentication is not configured in this environment.')

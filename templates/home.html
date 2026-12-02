@@ -1,54 +1,273 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Push{% endblock %}
-{% block meta_description %}Keep freelance briefs, delivery, messages and settlement evidence together with Push.{% endblock %}
+{% block title %}Push — Freelance Agreements &amp; USDC Escrow{% endblock %}
+{% block meta_description %}Set the brief, lock USDC in Stellar testnet escrow, and keep every freelance handoff and settlement record in one shared place.{% endblock %}
 {% block structured_data %}<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Push","url":"{{ canonical_url }}","description":"A clear work record for briefs, delivery, messages and settlement evidence."},{"@type":"WebApplication","name":"Push","url":"{{ canonical_url }}","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"A freelance work coordination and settlement-record product currently operating through a controlled Stellar testnet pilot."}]}</script>{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'landing-cinematic.css' %}?v=20261009-3">{% endblock %}
+{% block extra_head %}
+<link rel="preload" as="image" href="{% static 'editorial/hand-usdc-coin.webp' %}" type="image/webp">
+<link rel="preload" as="image" href="{% static 'editorial/hand-drop-top-open.webp' %}" type="image/webp">
+<link rel="stylesheet" href="{% static 'landing-editorial.css' %}?v=20261202-1">
+{% endblock %}
 {% block content %}
-<div class="push-cinema">
-<button class="cinema-motion-control" type="button" aria-pressed="false" hidden>Pause motion</button>
-<section class="cinema-hero" aria-labelledby="hero-title">
- <img class="cinema-scene" src="{% static 'images/push-studio-night.webp' %}" width="1672" height="941" fetchpriority="high" alt="Illustrative creative studio at night">
- <div class="cinema-hero-copy"><h1 id="hero-title">Your skills.<br><em>Real possibilities.</em></h1><p>One place for freelance work, clear agreements and Stellar settlement.</p><div class="cinema-actions"><a class="cinema-button" href="{% url 'waitlist' %}">Join the testnet pilot</a><a class="cinema-link" href="#product">Explore Push</a></div></div>
- <div class="cinema-orbit" aria-hidden="true"><div class="cinema-orbit-track"><span><i>IDEA</i></span><span><i>WORK</i></span></div><b>WORK<br>IN MOTION</b></div>
- <div class="cinema-hero-foot"><span class="cinema-wordmark" aria-hidden="true">push.</span><p>Invitation only testnet pilot.<br>Voluntary testing. No real money.</p><a href="#film">Watch the Push film</a></div>
-</section>
-<section class="cinema-purpose cinema-pad" id="product">
- <div class="cinema-purpose-art" aria-hidden="true"><img class="purpose-print purpose-print-one" src="{% static 'images/push-workshop.webp' %}" width="1672" height="941" loading="lazy" alt=""><img class="purpose-print purpose-print-two" src="{% static 'images/push-maker.webp' %}" width="1672" height="941" loading="lazy" alt=""></div>
- <h2>Value starts<br>with what<br><em>you can do.</em></h2>
- <div class="cinema-purpose-copy"><p class="cinema-statement">A skill becomes a brief.<br>A brief becomes work.<br>Work deserves a clear agreement.</p><p>Freelance work is scattered across job boards, messages and payment tools. Push brings the scope, conversation, delivery evidence and payment status into one shared record.</p><a class="cinema-link" href="{% url 'product' %}">Explore the product</a></div>
-</section>
-<section class="cinema-film cinema-pad" id="film" aria-labelledby="film-title"><div class="cinema-shutter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
- <div class="cinema-section-head"><h2 id="film-title">See the idea<br>in motion.</h2><p>Ideas become work.<br>Work moves us forward.</p></div>
- <video muted loop playsinline preload="none" poster="{% static 'images/landing-film-poster.webp' %}" aria-label="Silent looping illustration of independent work" aria-describedby="film-description"><source src="{% static 'video/landing-story-loop.mp4' %}" type="video/mp4">An illustration of independent people working together.</video>
- <p id="film-description" class="cinema-caption">An introduction to the idea behind Push. The current product is a testnet pilot; test assets have no monetary value.</p>
-</section>
-<section class="cinema-journey cinema-pad" id="how-it-works">
- <div class="cinema-section-head"><h2>The work changes.<br>The rules stay clear.</h2><a class="cinema-link" href="{% url 'how_it_works' %}">Read the operating rules</a></div>
- <div class="cinema-journey-layout"><figure class="cinema-product-screen"><a class="cinema-preview-link" href="{% url 'how_it_works' %}" aria-label="Read how the Push workroom works"><img src="{% static 'images/push-workroom-preview.webp' %}" width="1200" height="900" loading="lazy" alt="Push workroom interface with a sample assignment"></a><figcaption>Demonstration image. <a href="{% url 'how_it_works' %}">Explore the workroom rules</a>. Wallet controls operate inside your signed in workroom.</figcaption></figure>
- <ol class="cinema-steps"><li><span>01</span><div><h3>Agree the work.</h3><p>Choose a worker and accept a clear scope, asset, amount and deadline.</p></div></li><li><span>02</span><div><h3>Fund the agreement.</h3><p>The client approves the testnet escrow deposit in Freighter. Wait for confirmation before work begins.</p></div></li><li><span>03</span><div><h3>Deliver with evidence.</h3><p>Keep files, messages and revisions beside the original agreement.</p></div></li><li><span>04</span><div><h3>Approve settlement.</h3><p>The client signs release. If there is a dispute, authorised staff review the evidence and sign the decision.</p></div></li><li><span>05</span><div><h3>Keep your keys.</h3><p>Push never requests a private key or recovery phrase. Your wallet signs the actions you approve.</p></div></li><li><span>06</span><div><h3>Check the record.</h3><p>A request is not a payment. Push waits for the matching testnet transaction before recording settlement.</p></div></li></ol></div>
-</section>
-<section class="cinema-talent" id="opportunities">
- <div class="cinema-pad"><h2>Behind every skill,<br><em>someone making it happen.</em></h2><p>Illustrative scenes of independent work. Not customer endorsements.</p></div>
- <div class="cinema-gallery" aria-label="Independent work gallery"><div class="cinema-gallery-window"><div class="cinema-gallery-track">
- <figure class="cinema-gallery-panel"><img src="{% static 'images/push-studio-night.webp' %}" width="1672" height="941" loading="lazy" alt="Illustrative designer working at a tablet in a night studio"><figcaption><span>01 / DESIGN</span><h3>A thought.<br>Made visible.</h3><p>Interfaces, identities and the details that bring an idea to life.</p></figcaption></figure>
- <figure class="cinema-gallery-panel"><img src="{% static 'images/push-workshop.webp' %}" width="1672" height="941" loading="lazy" alt="Illustrative creative collaborators reviewing work at a table"><figcaption><span>02 / COLLABORATION</span><h3>Different skills.<br>One shared brief.</h3><p>Keep the conversation and delivery beside what everyone agreed.</p></figcaption></figure>
- <figure class="cinema-gallery-panel"><img src="{% static 'images/push-maker.webp' %}" width="1672" height="941" loading="lazy" alt="Illustrative maker building a model in a studio"><figcaption><span>03 / CRAFT</span><h3>Show the work.<br>Keep the evidence.</h3><p>Design, development, writing, community and operations.</p></figcaption></figure>
- </div></div></div>
- <div class="cinema-pad cinema-board"><h3>Explore the testnet pilot</h3><div class="job-list">{% for job in jobs %}{% include 'job_row.html' %}{% empty %}<p>Pilot assignments stay inside the private test. Join the waitlist to help test the work journey. No paid employment is promised.</p>{% endfor %}</div><a class="cinema-button" href="{% url 'waitlist' %}">Request access</a></div>
-</section>
-<section class="cinema-payment cinema-pad" id="settlement"><div class="cinema-shutter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
- <div class="cinema-section-head"><h2>Your wallet.<br>A clear payment path.</h2><p>Powered by Stellar testnet.<br>Test XLM and test USDC.</p></div>
- <ol class="cinema-payment-path"><li><span>01</span><h3>Client wallet</h3><p>You approve the deposit in Freighter.</p></li><li><span>02</span><h3>Contract escrow</h3><p>Tokens stay in the contract until a permitted release or refund.</p></li><li><span>03</span><h3>Agreed recipient</h3><p>Settlement follows the contract decision and is verified on chain.</p></li></ol>
- <figure class="cinema-settlement-art"><img src="{% static 'images/push-work-bridge.webp' %}" width="1536" height="1024" loading="lazy" alt="Concept illustration of an agreement linked to a protected token chamber"><figcaption>Concept illustration. Payment status comes from verified transactions.</figcaption></figure><div class="cinema-payment-notes"><p>Accepting work does not automatically debit a wallet. Routine payments do not need staff approval. Disputes do.</p><p>Push never asks for private keys or recovery phrases. Test assets have no monetary value. Mainnet payments are not available.</p></div><a class="cinema-link" href="{% url 'documentation' %}">Understand the wallet and escrow system</a>
-</section>
-<section class="cinema-questions cinema-pad" aria-labelledby="questions-title"><div><h2 id="questions-title">Before<br>you begin.</h2><a class="cinema-link" href="{% url 'documentation' %}">Read the documentation</a></div><div class="push-answers">
-<details><summary>Can I earn real money in this pilot?</summary><p>No. Participation is voluntary testing with test XLM and test USDC. These tokens have no monetary value.</p></details>
-<details><summary>Does connecting my wallet move money?</summary><p>No. Connecting establishes a signing session. A transfer requires a separate approval in your wallet.</p></details>
-<details><summary>Who handles a disagreement?</summary><p>Authorised staff review the assignment evidence. A permitted staff wallet must sign the settlement, which can only send funds to the agreed participant wallets.</p></details>
-<details><summary>Is Push ready for mainnet?</summary><p>No. Complete wallet acceptance testing and independent security review remain outstanding. Mainnet and real money payments are not part of this pilot.</p></details>
-</div></section>
-<section class="cinema-close cinema-pad" id="investors"><div class="cinema-marquee" aria-hidden="true"><div class="cinema-marquee-track"><span class="cinema-marquee-group"><span>PUSH FORWARD.</span><span>PUSH FORWARD.</span></span><span class="cinema-marquee-group"><span>PUSH FORWARD.</span><span>PUSH FORWARD.</span></span></div></div><h2>Good work<br>starts <em>somewhere.</em></h2><div class="cinema-close-bottom"><div class="cinema-actions"><a class="cinema-button" href="{% url 'waitlist' %}">Join the testnet pilot</a><a class="cinema-link" href="{% url 'investors' %}">The ecosystem story</a></div><a class="cinema-link" href="mailto:push@pushearn.xyz">push@pushearn.xyz</a></div></section>
+<div class="push-landing">
+  <!-- SECTION 1: HERO -->
+  <section class="hero" aria-label="Push Freelance Escrow Overview">
+    <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+    <svg class="wires" viewBox="0 0 1432 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="chips" aria-hidden="true"></div>
+    <div class="node" aria-hidden="true"><img src="{% static 'editorial/push-logo-dark.webp' %}" alt=""></div>
+
+    <div class="headline">
+      <h1>
+        <span><i>Freelance</i> <i>work,</i></span>
+        <span><i>on agreed terms.</i></span>
+      </h1>
+      <p>Set the brief, lock the USDC budget in escrow, and pay freelancers cleanly on approval.</p>
+      <div class="actions">
+        <a class="button" href="{% url 'waitlist' %}">Join as a tester</a>
+      </div>
+    </div>
+
+    <div class="hand" id="handBox" role="img" aria-label="A human hand lightly pinching a physical blue 3D USDC coin">
+      <div class="hand-stage" id="handStage">
+        <img
+          class="hand-img"
+          id="handImg"
+          src="{% static 'editorial/hand-usdc-coin.webp' %}"
+          width="750"
+          height="960"
+          alt="Human hand pinching a physical blue 3D USDC coin"
+          decoding="async"
+          fetchpriority="high"
+        >
+        <div class="coin-glint" id="coinGlint" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="info">
+      <p>Agree on what’s due before work begins. <span>When the brief changes, both sides have a record to return to.</span></p>
+    </div>
+
+    <div class="cards" aria-label="Live freelance agreement examples">
+      <article class="card">
+        <h2>Brand &amp; product sprint</h2>
+        <p>Fixed deliverables, clear milestones, and written sign-off.</p>
+        <div class="detail"><span>Revision rounds</span><b>2 included</b></div>
+      </article>
+      <article class="card">
+        <h2>Delivery approved</h2>
+        <p>USDC locked on Stellar testnet ready for instant release.</p>
+        <div class="detail"><span>Next action</span><b>Release to wallet</b></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 6-BEAT STRAIGHT COIN DROP JOURNEY -->
+  <section class="journey-track" id="handover" aria-label="Follow the USDC coin from client hand to freelancer wallet">
+    <div class="journey-sticky" id="journeySticky">
+      <img class="top-hand-layer closed-back" id="topHandClosedBack" src="{% static 'editorial/hand-drop-top-back.webp' %}" width="620" height="660" alt="Client hand holding a blue 3D USDC coin ready to drop it" loading="lazy">
+      <img class="top-hand-layer open-hand" id="topHandOpen" src="{% static 'editorial/hand-drop-top-open.webp' %}" width="620" height="660" alt="Client hand opening its fingers to release the USDC coin downward" loading="lazy">
+
+      <img class="wallet-layer back" id="walletBack" src="{% static 'editorial/hand-wallet-back.webp' %}" width="760" height="620" alt="Freelancer hand holding an open leather wallet ready to receive USDC" loading="lazy">
+
+      <div class="drop-coin-wrap" id="dropCoinWrap" aria-hidden="true">
+        <div class="coin-3d-body">
+          <img class="drop-coin-img" src="{% static 'editorial/usdc-coin-solo.webp' %}" width="480" height="480" alt="Physical 3D blue USDC coin" loading="lazy">
+          <div class="drop-coin-sheen" id="dropCoinSheen"></div>
+        </div>
+      </div>
+
+      <img class="top-hand-layer closed-thumb" id="topHandClosedThumb" src="{% static 'editorial/hand-drop-top-thumb.webp' %}" width="620" height="660" alt="" aria-hidden="true" loading="lazy">
+      <img class="wallet-layer front" id="walletFront" src="{% static 'editorial/hand-wallet-front.webp' %}" width="760" height="620" alt="" aria-hidden="true" loading="lazy">
+
+      <div class="beat beat-release" id="beatRelease">
+        <h2>Budget locked before day one.</h2>
+        <p>Scroll down—watch the client’s hand open and drop USDC through agreements, trust, and milestone protection straight into the freelancer’s wallet.</p>
+      </div>
+
+      <div class="beat beat-split" id="beatAgree">
+        <figure class="photo-pop">
+          <img src="{% static 'images/push-maker.webp' %}" width="1400" height="788" alt="Freelancer reviewing project brief and craft details" loading="lazy">
+          <figcaption>
+            <span>Written brief &amp; milestone scope</span>
+            <b>Agreements</b>
+          </figcaption>
+        </figure>
+        <div class="coin-spacer" aria-hidden="true"></div>
+        <div class="story-panel">
+          <h3>Make agreements both sides can return to.</h3>
+          <p>Deliverables, fee, deadline, and revision rounds are locked into one shared brief before a single hour is worked.</p>
+          <div class="story-tags">
+            <span>Immutable scope</span>
+            <span>2 revision rounds</span>
+            <span>Clear acceptance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="beat beat-trust" id="beatTrust">
+        <div class="handshake-stage" aria-label="Two hands reaching together and shaking on a freelance agreement">
+          <img class="hs-hand hs-left" id="hsLeft" src="{% static 'editorial/handshake-left.webp' %}" width="720" height="343" alt="Client hand reaching forward to shake hands" loading="lazy">
+          <img class="hs-hand hs-right" id="hsRight" src="{% static 'editorial/handshake-right.webp' %}" width="720" height="293" alt="Freelancer hand reaching forward to shake hands" loading="lazy">
+          <img class="hs-clasp" id="hsClasp" src="{% static 'editorial/handshake-clasp.webp' %}" width="1200" height="357" alt="Client and freelancer hands clasped in a firm handshake" loading="lazy">
+        </div>
+        <div class="trust-caption" id="trustCaption">
+          <h3>Two hands. One shared record.</h3>
+          <p>Clients know deliverables are verified before release. Freelancers know the money is already funded and waiting.</p>
+        </div>
+      </div>
+
+      <div class="beat beat-split" id="beatProtect">
+        <div class="story-panel">
+          <h3>Work without ghosting or scope drift.</h3>
+          <p>Every draft, comment, and revision lives in one timestamped workroom tied directly to the funded Stellar escrow contract.</p>
+          <div class="story-tags">
+            <span>Versioned handoffs</span>
+            <span>Shared timeline</span>
+            <span>Dispute evidence</span>
+          </div>
+        </div>
+        <div class="coin-spacer" aria-hidden="true"></div>
+        <figure class="photo-pop">
+          <img src="{% static 'images/push-studio-night.webp' %}" width="1400" height="788" alt="Designer preparing versioned project handoff in studio" loading="lazy">
+          <figcaption>
+            <span>Timestamped review &amp; approval</span>
+            <b>Protected</b>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="beat beat-split" id="beatMove">
+        <figure class="photo-pop">
+          <img src="{% static 'images/push-workshop.webp' %}" width="1400" height="788" alt="Client and freelancer reviewing approved deliverables together" loading="lazy">
+          <figcaption>
+            <span>Approved delivery · Ready to settle</span>
+            <b>Global Payouts</b>
+          </figcaption>
+        </figure>
+        <div class="coin-spacer" aria-hidden="true"></div>
+        <div class="story-panel">
+          <h3>Make money. Move money in seconds.</h3>
+          <p>Skip slow bank wires and awkward invoice chasing. Approved USDC milestones move directly across borders on Stellar in under 5 seconds.</p>
+          <div class="story-tags">
+            <span>Direct USDC payout</span>
+            <span>&lt; 5s finality</span>
+            <span>Non-custodial</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="beat-wallet-copy" id="beatWalletCopy">
+        <h2>Straight into the freelancer’s wallet.</h2>
+        <p>Approve the final handoff and the locked USDC drops straight into the freelancer’s wallet—verifiable on-chain, zero middlemen.</p>
+      </div>
+
+      <div class="wallet-toast" id="walletToast" aria-live="polite">
+        <b aria-hidden="true">✓</b>
+        <span>Testnet Escrow Released · USDC</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: STATEMENT & STATS -->
+  <section class="about" id="about" aria-label="How Push Works">
+    <p class="statement" id="statement"></p>
+    <div class="stats" id="numbers" aria-label="Push freelance escrow highlights">
+      <div>
+        <strong data-count="100" data-suffix="%">100%</strong>
+        <p>Freelance briefs agreed and funded in escrow before kickoff</p>
+      </div>
+      <div>
+        <strong data-count="5" data-prefix="&lt; " data-suffix="s">&lt; 5s</strong>
+        <p>Stellar testnet ledger confirmation on USDC deposit &amp; release</p>
+      </div>
+      <div>
+        <strong data-count="3" data-suffix=" steps">3 steps</strong>
+        <p>Signed scope, protected milestone escrow, instant wallet payout</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PHOTOGRAPHIC FREELANCE CHAPTERS -->
+  <section id="work" class="chapters" aria-label="From brief to payment">
+    <article class="chapter">
+      <img src="{% static 'images/push-maker.webp' %}" width="1400" height="788" loading="lazy" alt="Freelancer reviewing project craft details at a studio desk">
+      <div>
+        <h2>Get the details<br>in writing.</h2>
+        <p>Set the deliverable, USDC fee, deadline, and revision terms together. Both client and freelancer confirm the exact same agreement snapshot before work starts.</p>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <img src="{% static 'images/push-studio-night.webp' %}" width="1400" height="788" loading="lazy" alt="Creative designer preparing final deliverables in a studio workspace">
+      <div>
+        <h2>Send the work.<br>Keep the record.</h2>
+        <p>Submit the agreed work with delivery links and notes for review. Every message, revision, and timestamp stays attached to the workroom from start to approval.</p>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <img src="{% static 'images/push-workshop.webp' %}" width="1400" height="788" loading="lazy" alt="Client and freelancer reviewing agreed deliverables together">
+      <div>
+        <h2>Verify the funds.<br>Release in seconds.</h2>
+        <p>Each pilot agreement binds both Stellar testnet wallet addresses to a verifiable Soroban escrow contract. Approve the delivery and release USDC straight to the freelancer’s wallet.</p>
+        <div class="copy-bar">
+          <code id="escrowRef">STELLAR-TESTNET · USDC-ESCROW-PILOT</code>
+          <button class="copy-btn" type="button" data-copy="STELLAR-TESTNET · USDC-ESCROW-PILOT">Copy reference</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 5: EXPANDABLE FAQ -->
+  <section id="faq" class="faq-section" aria-label="Frequently asked questions">
+    <div class="faq-inner">
+      <div class="faq-head">
+        <div>
+          <h2>Clear rules before anyone signs.</h2>
+          <p>Everything you need to know about running a freelance brief through the Push Stellar testnet pilot.</p>
+        </div>
+        <a class="button secondary" href="{% url 'help' %}">All Help &amp; FAQ →</a>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-box" open>
+          <summary>How does USDC escrow work for freelancers and clients on Push?</summary>
+          <div class="faq-body">Once both sides confirm the written brief and deliverables, the client deposits the agreed test USDC amount into a Stellar Soroban escrow contract via Freighter. Funds stay locked until the client approves delivery or a dispute is resolved.</div>
+        </details>
+        <details class="faq-box">
+          <summary>Does Push ever touch or store my private keys?</summary>
+          <div class="faq-body">Never. Push is non-custodial. You sign funding and release transactions directly inside your own Freighter wallet extension; Push only verifies public Stellar addresses and on-chain transaction hashes.</div>
+        </details>
+        <details class="faq-box">
+          <summary>What happens if freelance scope changes mid-project?</summary>
+          <div class="faq-body">The original agreement snapshot stays immutable in the workroom, including deliverable criteria and revision limits. Any extra work can be agreed cleanly as a follow-up milestone instead of blurring the original brief.</div>
+        </details>
+        <details class="faq-box">
+          <summary>Is the current pilot using real money or Stellar testnet?</summary>
+          <div class="faq-body">The current pilot runs exclusively on Stellar Testnet with test XLM and test USDC (no monetary value) so freelancers and clients can test the complete agreement, escrow, and review workflow safely before mainnet launch.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: MOVING BLUE & SKY-BLUE CLOSING CTA -->
+  <section class="invite-wrap" id="contact" aria-label="Apply to the Push pilot">
+    <div class="invite">
+      <canvas class="invite-blue-flow" id="footerBlueFlow" aria-hidden="true"></canvas>
+      <div>
+        <h2>Bring your next brief to Push.</h2>
+        <p>Applications are reviewed before invitations are issued. Testing is voluntary and unpaid, using Stellar testnet tokens with no real monetary value.</p>
+        <div class="btn-row">
+          <a class="button" href="{% url 'waitlist' %}">Join as a tester →</a>
+          <a class="button secondary" href="{% url 'login' %}">Sign in</a>
+          <a class="button secondary" href="{% url 'invite_redeem' %}">Use invitation code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 {% endblock %}
-{% block extra_scripts %}<script src="{% static 'landing-cinematic.js' %}?v=20261009-3" defer></script>{% endblock %}
+{% block extra_scripts %}<script src="{% static 'landing-editorial.js' %}?v=20261202-1" defer></script>{% endblock %}

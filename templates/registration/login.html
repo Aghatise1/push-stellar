@@ -7,8 +7,8 @@
   <p class="lead">Existing testers can continue their briefs, applications and assignments.</p>
   {% include 'testing_notice.html' %}
   {% if google_auth_enabled %}
-    {% include 'google_auth_button.html' with google_label='Sign in with Google' %}
-    <div class="auth-divider"><span>or use email</span></div>
+    {% include 'google_auth_button.html' with google_label='Sign in with Google' google_next=next %}
+    <div class="auth-divider"><span>or use your Push password</span></div>
   {% endif %}
   <form method="post" novalidate>
     {% csrf_token %}
@@ -16,9 +16,8 @@
     <input type="hidden" name="next" value="{{ next }}">
     <button class="button full" type="submit">Sign in</button>
   </form>
-  <a class="auth-recovery" href="{% url 'password_reset' %}">Forgot your password?</a>
+  <a class="auth-recovery" href="{% url 'password_reset' %}">Set or reset your Push password</a>
   <aside class="tester-entry" aria-labelledby="tester-entry-title">
-    <span>New tester</span>
     <h2 id="tester-entry-title">Create your tester account.</h2>
     <p>Already received a code? Verify it first, then create your account with the approved email address.</p>
     <a class="button full" href="{% url 'invite_redeem' %}">Use invitation code</a>

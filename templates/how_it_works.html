@@ -1,1 +1,59 @@
-{% extends 'base.html' %}{% load static %}{% block title %}How it works{% endblock %}{% block meta_description %}Understand how Push handles briefs, agreements, delivery, disputes and settlement evidence.{% endblock %}{% block extra_head %}<link rel="stylesheet" href="{% static 'public-reading.css' %}?v=20261009-1">{% endblock %}{% block content %}<div class="push-reading"><div class="page-heading"><div><h1>A fair process needs visible rules.</h1><p class="lead">Push keeps both sides working from the same scope, the same status and the same record of what happened.</p></div></div><section><h2>The assignment lifecycle</h2><div class="status-flow" aria-label="Assignment lifecycle"><span>Brief open</span><i aria-hidden="true"></i><span>Worker selected</span><i aria-hidden="true"></i><span>Scope accepted</span><i aria-hidden="true"></i><span>Escrow funded</span><i aria-hidden="true"></i><span>Work submitted</span><i aria-hidden="true"></i><span>Approved and settled</span></div></section><section><h2>Rules built into the product</h2><div class="rule-grid"><article class="rule"><h3>One account, either role</h3><p>A member may hire and work from one account, but cannot apply to their own brief.</p></article><article class="rule"><h3>The brief becomes evidence</h3><p>The hiring account may edit an open brief only before the first application. After that, the terms are preserved.</p></article><article class="rule"><h3>Applications remain private</h3><p>Only the applicant and the hiring account can read a proposal. Public profiles remain optional.</p></article><article class="rule"><h3>Selection is exclusive</h3><p>One applicant may be selected for the current assignment. A second assignment requires a new brief.</p></article><article class="rule"><h3>The worker accepts the scope</h3><p>Selection alone does not begin the work. The worker must accept the preserved scope, deadline and budget.</p></article><article class="rule"><h3>Payment follows a named route</h3><p>The agreement specifies test XLM or test USDC. Funding requires the client to sign a contract deposit before work begins; Push waits for ledger confirmation.</p></article><article class="rule"><h3>Delivery has a review step</h3><p>The worker submits evidence against the agreed deliverables. The hiring account may approve it or request a specific revision.</p></article><article class="rule"><h3>A dispute freezes completion</h3><p>Either participant can open a dispute before approval. A confirmed contract dispute pauses ordinary release. Authorised staff review the evidence and sign a release, refund or split to the agreed wallets.</p></article><article class="rule"><h3>Settlement must be verifiable</h3><p>Push verifies the testnet transaction and the matching contract agreement before recording a deposit or settlement.</p></article><article class="rule"><h3>Reputation must come from evidence</h3><p>Future ratings should follow completed assignments and verified participation. Push will not sell rankings or invent activity.</p></article></div></section><section class="principles"><div><h3>What Push does now</h3><p>Accounts, private profiles, briefs, applications, assignment records, submissions, revisions, disputes and testnet settlement verification.</p></div><div><h3>What remains undecided</h3><p>Mainnet launch, platform fees, local currency services and legal operating scope require further decisions and review. Testnet dispute and refund paths are implemented but still require complete browser acceptance.</p></div><div><h3>What Push will not do</h3><p>Issue a proprietary token, collect wallet recovery phrases, or mark a payment complete without the required evidence.</p></div></section></div>{% endblock %}
+{% extends 'base.html' %}{% load static %}
+{% block title %}How it works{% endblock %}
+{% block meta_description %}Understand how Push handles briefs, agreements, delivery, disputes and settlement evidence.{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="page-head">
+    <h1>A fair process needs visible rules.</h1>
+    <p class="lead">Push keeps both sides working from the same scope, the same status and the same record of what happened.</p>
+  </div>
+
+  <section class="section-block">
+    <h2>The assignment lifecycle</h2>
+    <p>Select any stage below to inspect who acts, what stays recorded in Push, and what happens on Stellar testnet.</p>
+    <div class="status-flow" role="tablist" aria-label="Assignment lifecycle">
+      <button type="button" role="tab" aria-selected="true" data-life="0">01 · Brief open</button>
+      <button type="button" role="tab" aria-selected="false" data-life="1">02 · Worker selected</button>
+      <button type="button" role="tab" aria-selected="false" data-life="2">03 · Scope accepted</button>
+      <button type="button" role="tab" aria-selected="false" data-life="3">04 · Escrow funded</button>
+      <button type="button" role="tab" aria-selected="false" data-life="4">05 · Work submitted</button>
+      <button type="button" role="tab" aria-selected="false" data-life="5">06 · Approved and settled</button>
+    </div>
+    <div class="stage-inspector" id="stageInspector" role="tabpanel" aria-live="polite">
+      <div class="si-box"><small>Who acts</small><p id="siActor">Hiring account publishes the scope, deliverables, budget, deadline, and included revisions.</p></div>
+      <div class="si-box"><small>Push workroom record</small><p id="siRecord">The brief remains editable only until the first application arrives; after that, terms are preserved.</p></div>
+      <div class="si-box"><small>Stellar testnet status</small><p id="siChain">No wallet debit occurs yet. Both participant wallet addresses remain off-chain until agreement selection.</p></div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2>Rules built into the product</h2>
+    <div class="card-grid">
+      <article class="panel"><span class="num">01</span><h3>One account, either role</h3><p>A member may hire and work from one account, but cannot apply to their own brief.</p></article>
+      <article class="panel"><span class="num">02</span><h3>The brief becomes evidence</h3><p>The hiring account may edit an open brief only before the first application. After that, the terms are preserved.</p></article>
+      <article class="panel"><span class="num">03</span><h3>Applications remain private</h3><p>Only the applicant and the hiring account can read a proposal. Public profiles remain optional.</p></article>
+      <article class="panel"><span class="num">04</span><h3>Selection is exclusive</h3><p>One applicant may be selected for the current assignment. A second assignment requires a new brief.</p></article>
+      <article class="panel"><span class="num">05</span><h3>The worker accepts the scope</h3><p>Selection alone does not begin the work. The worker must accept the preserved scope, deadline and budget.</p></article>
+      <article class="panel"><span class="num">06</span><h3>Payment follows a named route</h3><p>The agreement specifies test XLM or test USDC. Funding requires the client to sign a contract deposit before work begins; Push waits for ledger confirmation.</p></article>
+      <article class="panel"><span class="num">07</span><h3>Delivery has a review step</h3><p>The worker submits evidence against the agreed deliverables. The hiring account may approve it or request a specific revision.</p></article>
+      <article class="panel"><span class="num">08</span><h3>A dispute freezes completion</h3><p>Either participant can open a dispute before approval. A confirmed contract dispute pauses ordinary release. Authorised staff review the evidence and sign a release, refund or split to the agreed wallets.</p></article>
+      <article class="panel"><span class="num">09</span><h3>Settlement must be verifiable</h3><p>Push verifies the testnet transaction and the matching contract agreement before recording a deposit or settlement.</p></article>
+      <article class="panel"><span class="num">10</span><h3>Reputation must come from evidence</h3><p>Future ratings should follow completed assignments and verified participation. Push will not sell rankings or invent activity.</p></article>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2>Current boundaries</h2>
+    <div class="card-grid">
+      <article class="panel"><span class="num">NOW</span><h3>What Push does now</h3><p>Accounts, private profiles, briefs, applications, assignment records, submissions, revisions, disputes and testnet settlement verification.</p></article>
+      <article class="panel"><span class="num">OPEN</span><h3>What remains undecided</h3><p>Mainnet launch, platform fees, local currency services and legal operating scope require further decisions and review. Testnet dispute and refund paths are implemented but still require complete browser acceptance.</p></article>
+      <article class="panel"><span class="num">NEVER</span><h3>What Push will not do</h3><p>Issue a proprietary token, collect wallet recovery phrases, or mark a payment complete without the required evidence.</p></article>
+    </div>
+    <div class="btn-row">
+      <a class="btn-primary" href="{% url 'documentation' %}">Read documentation</a>
+      <a class="btn-secondary" href="{% url 'waitlist' %}">Join as a tester</a>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block extra_scripts %}<script src="{% static 'public-interactive.js' %}?v=20261202-1" defer></script>{% endblock %}

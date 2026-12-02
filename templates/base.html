@@ -31,7 +31,7 @@
   <link rel="icon" href="{% static 'images/push-logo.png' %}" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="{% static 'images/push-logo.png' %}">
   <link rel="stylesheet" href="{% static 'workspace.css' %}?v=20260929-1">
-  {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'app.css' %}?v=20261005-1">{% endif %}
+  {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'app.css' %}?v=20261005-1">{% else %}<link rel="stylesheet" href="{% static 'public-site.css' %}?v=20261202-2">{% endif %}
 {% if request.resolver_match.url_name == 'operations_analytics' %}<link rel="stylesheet" href="{% static 'operations.css' %}">{% endif %}
 <link rel="stylesheet" href="{% static 'responsive.css' %}?v=20261006-1">
   {% block extra_head %}{% endblock %}
@@ -88,25 +88,40 @@
     </div>
   </aside>
   {% else %}
-  <header class="site-header">
-    <a class="brand" href="{% if user.is_authenticated %}{% url 'workspace' %}{% else %}{% url 'home' %}{% endif %}" aria-label="Push home"><img src="{% static 'images/push-logo.png' %}" alt="">push</a>
-    <nav class="primary-nav" aria-label="Primary navigation">
-      <a href="{% url 'home' %}#product">Product</a>
-      <a href="{% url 'home' %}#how-it-works">How it works</a>
-      <a href="{% url 'home' %}#opportunities">Opportunities</a>
-      <a href="{% url 'home' %}#investors">Investors</a>
-    </nav>
-    <div class="header-actions">
-      <a class="header-signin" href="{% url 'login' %}">Sign in</a>
-      <a class="button small" href="{% url 'waitlist' %}">Join as a tester</a>
-    </div>
-    <a class="mobile-signin" href="{% url 'login' %}">Sign in</a>
-    <details class="compact-menu">
-      <summary>Menu</summary>
-      <nav aria-label="Compact navigation">
-        <a href="{% url 'home' %}#product">Product</a><a href="{% url 'home' %}#how-it-works">How it works</a><a href="{% url 'home' %}#opportunities">Opportunities</a><a href="{% url 'home' %}#investors">Investors</a><a href="{% url 'login' %}">Sign in</a><a class="compact-create" href="{% url 'waitlist' %}">Join as a tester</a>
+  <header class="site-nav" id="siteNav">
+    <div class="brandbar">
+      <a class="brand" href="{% url 'home' %}" aria-label="Push home">
+        <span class="logotile" aria-hidden="true"><img src="{% static 'editorial/push-logo.webp' %}" alt=""></span>
+        Push
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDropdown" aria-label="Toggle navigation menu">
+        <i></i><i></i>
+      </button>
+      <nav class="dropdown" id="mobileDropdown" aria-label="Mobile navigation">
+        <a {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %} href="{% url 'about' %}">About Push <small>01</small></a>
+        <a {% if request.resolver_match.url_name == 'product' %}aria-current="page"{% endif %} href="{% url 'product' %}">Product <small>02</small></a>
+        <a {% if request.resolver_match.url_name == 'how_it_works' %}aria-current="page"{% endif %} href="{% url 'how_it_works' %}">How it works <small>03</small></a>
+        <a {% if request.resolver_match.url_name == 'documentation' or request.resolver_match.url_name == 'documentation_article' %}aria-current="page"{% endif %} href="{% url 'documentation' %}">Documentation <small>04</small></a>
+        <a {% if request.resolver_match.url_name == 'help' %}aria-current="page"{% endif %} href="{% url 'help' %}">Help &amp; FAQ <small>05</small></a>
+        <a {% if request.resolver_match.url_name == 'investors' %}aria-current="page"{% endif %} href="{% url 'investors' %}">Investors <small>06</small></a>
+        <a {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %} href="{% url 'login' %}">Sign in <small>07</small></a>
+        <a {% if request.resolver_match.url_name == 'invite_redeem' %}aria-current="page"{% endif %} href="{% url 'invite_redeem' %}">Use invitation code <small>08</small></a>
+        <a {% if request.resolver_match.url_name == 'waitlist' %}aria-current="page"{% endif %} href="{% url 'waitlist' %}">Join as a tester <small>09</small></a>
       </nav>
-    </details>
+    </div>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a {% if request.resolver_match.url_name == 'product' %}aria-current="page"{% endif %} href="{% url 'product' %}">Product</a>
+      <a {% if request.resolver_match.url_name == 'how_it_works' %}aria-current="page"{% endif %} href="{% url 'how_it_works' %}">How it works</a>
+      <a {% if request.resolver_match.url_name == 'documentation' or request.resolver_match.url_name == 'documentation_article' %}aria-current="page"{% endif %} href="{% url 'documentation' %}">Docs</a>
+      <a {% if request.resolver_match.url_name == 'help' %}aria-current="page"{% endif %} href="{% url 'help' %}">FAQ</a>
+      <a {% if request.resolver_match.url_name == 'investors' %}aria-current="page"{% endif %} href="{% url 'investors' %}">Investors</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-signin" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %} href="{% url 'login' %}">Sign in</a>
+      <a class="nav-cta" {% if request.resolver_match.url_name == 'waitlist' %}aria-current="page"{% endif %} href="{% url 'waitlist' %}">Join as a tester</a>
+    </div>
   </header>
   {% endif %}
   <div class="shell">
@@ -126,7 +141,55 @@
       {% if user.is_authenticated and not user.email_verified %}<div class="notice"><strong>Verify your email to unlock Wallet, Messages and work actions.</strong><p>{% if local_email %}Real email delivery is not configured on this local preview yet. The newest code is stored in the private-mail folder.{% else %}Enter the six-digit code sent to {% if hide_account_email %}your account email{% else %}{{ user.email }}{% endif %}.{% endif %}</p><a class="link-button" href="{% url 'verify_email' %}">Enter verification code</a></div>{% endif %}
       {% block content %}{% endblock %}
     </main>
-    {% if not user.is_authenticated %}<footer><span>© {% now "Y" %} Push · Scope, delivery and settlement in one record.</span><span><a href="{% url 'home' %}">Home</a> · <a href="{% url 'about' %}">About</a> · <a href="{% url 'product' %}">Product</a> · <a href="{% url 'how_it_works' %}">Rules</a> · <a href="{% url 'documentation' %}">Docs</a> · <a href="{% url 'help' %}">Help</a> · <a href="{% url 'terms' %}">Terms</a> · <a href="{% url 'privacy' %}">Privacy</a> · <a href="{% url 'cookies' %}">Cookies</a> · <a href="{% url 'refunds' %}">Refunds</a> · <a href="{% url 'staff_login' %}">Staff sign in</a> · <a href="{% url 'investors' %}">Investors</a> · <a href="mailto:aghatiseehioghae644@gmail.com">Email</a> · <a href="https://x.com/pushearn_" target="_blank" rel="noopener noreferrer">X · @pushearn_</a> · {{ payment_notice }}</span></footer>{% endif %}
+    {% if not user.is_authenticated %}
+    <footer class="site-footer">
+      <div class="footgrid">
+        <div>
+          <a class="foot-brand" href="{% url 'home' %}" aria-label="Push home">
+            <img src="{% static 'editorial/push-logo.webp' %}" alt="">
+            <span>Push</span>
+          </a>
+          <p>Scope, delivery and Stellar testnet settlement evidence in one clear freelance record.</p>
+        </div>
+        <div>
+          <strong>Explore</strong>
+          <div class="col-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Push</a>
+            <a href="{% url 'product' %}">Product</a>
+            <a href="{% url 'how_it_works' %}">Operating rules</a>
+            <a href="{% url 'investors' %}">Investors</a>
+          </div>
+        </div>
+        <div>
+          <strong>Resources</strong>
+          <div class="col-links">
+            <a href="{% url 'documentation' %}">Documentation</a>
+            <a href="{% url 'help' %}">Help &amp; FAQ</a>
+            <a href="{% url 'login' %}">Sign in</a>
+            <a href="{% url 'invite_redeem' %}">Use invitation code</a>
+            <a href="{% url 'waitlist' %}">Join as a tester</a>
+            <a href="{% url 'staff_login' %}">Staff sign in</a>
+          </div>
+        </div>
+        <div>
+          <strong>Contact</strong>
+          <div class="col-links">
+            <a href="mailto:aghatiseehioghae644@gmail.com">aghatiseehioghae644@gmail.com</a>
+            <a href="https://x.com/pushearn_" target="_blank" rel="noopener noreferrer">X · @pushearn_ ↗</a>
+            <a href="https://github.com/Aghatise1/push-stellar/tree/main/docs" target="_blank" rel="noopener noreferrer">Architecture &amp; QA docs ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="legal-bar">
+        <span class="copy-year">© {% now "Y" %} Push · {{ payment_notice }}</span>
+        <a href="{% url 'terms' %}">Terms</a>
+        <a href="{% url 'privacy' %}">Privacy</a>
+        <a href="{% url 'cookies' %}">Cookies</a>
+        <a href="{% url 'refunds' %}">Refunds</a>
+      </div>
+    </footer>
+    {% endif %}
   </div>
   {% if user.is_authenticated %}
   <nav class="mobile-dock{% if staff_portal_active %} staff-mobile-dock{% else %} customer-mobile-dock{% endif %}" aria-label="{% if staff_portal_active %}Operations{% else %}Signed-in{% endif %} navigation">
@@ -179,6 +242,7 @@
     </div>
   </aside>
   <script src="{% static 'cookie-notice.js' %}?v=20261001-2" defer></script>
+  {% if not user.is_authenticated %}<script src="{% static 'public-site.js' %}?v=20261202-1" defer></script>{% endif %}
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

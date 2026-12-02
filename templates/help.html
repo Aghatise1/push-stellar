@@ -1,1 +1,45 @@
-{% extends 'base.html' %}{% block title %}Help centre{% endblock %}{% block meta_description %}A plain-language guide to jobs, agreements, delivery, payments and disputes on Push.{% endblock %}{% block content %}<div class="page-heading"><div><span class="tag">Documentation</span><h1>How Push works.</h1><p class="lead">A plain-language guide to jobs, agreements, delivery, payments and disputes.</p></div></div><div class="help-grid"><article><span>01</span><h2>Post a job</h2><p>Describe the outcome, exact deliverables, acceptance checks, budget, deadline and included revisions. Ordinary jobs publish immediately; wording that suggests unsafe off-platform payment is held for Trust & Support review.</p></article><article><span>02</span><h2>Select a worker</h2><p>Applications remain private. Selecting someone creates a locked agreement snapshot that preserves the terms they considered.</p></article><article><span>03</span><h2>Do the work</h2><p>Use My work to open the assignment. Keep questions and changes in Messages so both people share the same record.</p></article><article><span>04</span><h2>Submit delivery</h2><p>The worker adds notes, a deliverable link and evidence. The client review deadline begins immediately.</p></article><article><span>05</span><h2>Approve or revise</h2><p>The client checks delivery against the acceptance criteria. Revisions count against the agreed limit.</p></article><article><span>06</span><h2>Open a dispute</h2><p>A dispute pauses normal release. A Trust & Support specialist reviews the agreement, messages and evidence before recording a decision.</p></article></div><section class="help-callout"><h2>Need help with an account or dispute?</h2><p>Use the relevant workroom first so the evidence stays attached to the job. Trust & Support staff handle member questions, safety reports and disputes from one protected workspace.</p></section>{% endblock %}
+{% extends 'base.html' %}{% load static %}
+{% block title %}Help centre{% endblock %}
+{% block meta_description %}A plain-language guide to jobs, agreements, delivery, payments and disputes on Push.{% endblock %}
+{% block extra_head %}{% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'public-reading.css' %}?v=20261009-1">{% endif %}{% endblock %}
+{% block content %}
+<div class="page-shell">
+  <div class="page-head">
+    <h1>How Push works.</h1>
+    <p class="lead">A plain-language guide to jobs, agreements, delivery, payments and disputes.</p>
+  </div>
+
+  <section class="section-block">
+    <h2>Step-by-step guide</h2>
+    <div class="card-grid help-grid">
+      <article class="panel"><span class="num">01</span><h3>Post a job</h3><p>Describe the outcome, exact deliverables, acceptance checks, budget, deadline and included revisions. Ordinary jobs publish immediately; wording that suggests unsafe off-platform payment is held for Trust &amp; Support review.</p></article>
+      <article class="panel"><span class="num">02</span><h3>Select a worker</h3><p>Applications remain private. Selecting someone creates a locked agreement snapshot that preserves the terms they considered.</p></article>
+      <article class="panel"><span class="num">03</span><h3>Do the work</h3><p>Use My work to open the assignment. Keep questions and changes in Messages so both people share the same record.</p></article>
+      <article class="panel"><span class="num">04</span><h3>Submit delivery</h3><p>The worker adds notes, a deliverable link and evidence. The client review deadline begins immediately.</p></article>
+      <article class="panel"><span class="num">05</span><h3>Approve or revise</h3><p>The client checks delivery against the acceptance criteria. Revisions count against the agreed limit.</p></article>
+      <article class="panel"><span class="num">06</span><h3>Open a dispute</h3><p>A dispute pauses normal release. A Trust &amp; Support specialist reviews the agreement, messages and evidence before recording a decision.</p></article>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details class="faq-box" open><summary>Is Push live?</summary><div class="faq-body">Push is deployed as a controlled Stellar testnet pilot. It is not a real money service.</div></details>
+      <details class="faq-box"><summary>Does Push have a token?</summary><div class="faq-body">No. Push does not require or issue a proprietary token.</div></details>
+      <details class="faq-box"><summary>Is Push tied to one blockchain?</summary><div class="faq-body">The current escrow implementation is built on Stellar testnet using Soroban contracts. No additional blockchain integration is promised.</div></details>
+      <details class="faq-box"><summary>Does Push hold money or store private keys?</summary><div class="faq-body">Test tokens are held by the escrow contract. Push never stores private keys or recovery phrases. Authorised staff can resolve disputes within the contract rules. Real money use requires further security and legal review.</div></details>
+      <details class="faq-box"><summary>What is the platform fee?</summary><div class="faq-body">No platform fee is implemented in the current escrow pilot. Future fees are not yet decided.</div></details>
+      <details class="faq-box"><summary>Who is building Push?</summary><div class="faq-body">Push is founded by Aghatise as an independent product project being developed from Nigeria. General enquiries can be sent to <a class="prose-link" href="mailto:aghatiseehioghae644@gmail.com">aghatiseehioghae644@gmail.com</a>.</div></details>
+    </div>
+  </section>
+
+  <section class="dark-band help-callout">
+    <h2>Need help with an account or dispute?</h2>
+    <p>Use the relevant workroom first so the evidence stays attached to the job. Trust &amp; Support staff handle member questions, safety reports and disputes from one protected workspace.</p>
+    <div class="btn-row">
+      <a class="btn-primary" href="{% url 'documentation' %}">Search documentation</a>
+      <a class="btn-secondary" href="{% url 'how_it_works' %}">Read operating rules</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

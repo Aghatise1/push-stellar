@@ -195,6 +195,8 @@ ACCOUNT_SIGNUP_FIELDS = ['email*','password1*','password2*']
 ACCOUNT_EMAIL_VERIFICATION = 'none'
 ACCOUNT_LOGOUT_REDIRECT_URL = '/'
 SOCIALACCOUNT_LOGIN_ON_GET = True
+# Persist the provider link after a successful verified-email sign-in.
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 SOCIALACCOUNT_ADAPTER = 'core.oauth.PushSocialAccountAdapter'
 SOCIALACCOUNT_PROVIDERS = ({
     'google': {
@@ -205,7 +207,6 @@ SOCIALACCOUNT_PROVIDERS = ({
         # separate personal Google account signed in.
         'AUTH_PARAMS':{'access_type':'online','prompt':'select_account'},
         'EMAIL_AUTHENTICATION':True,
-        'EMAIL_AUTHENTICATION_AUTO_CONNECT':True,
     }
 } if GOOGLE_AUTH_ENABLED else {})
 # Fixed public testnet endpoints and asset identity. No secret keys are stored by Push.
